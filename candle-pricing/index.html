@@ -1,0 +1,30 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Candle Pricing Calculator: work out your price</title><meta name="description" content="Price every candle properly. List what goes into it (wax, fragrance, wick, jar, lid, label) and you get the true cost and a price that still leaves you you"><link rel="canonical" href="https://hobbyledgersheets.com/candle-pricing/">
+<meta property="og:title" content="Free Candle Pricing Calculator: work out your price"><meta property="og:description" content="Price every candle properly. List what goes into it (wax, fragrance, wick, jar, lid, label) and you get the true cost and a price that still leaves you you">
+<meta property="og:image" content="https://hobbyledgersheets.com/candle-pricing/hero.png"><style>*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1e1e1e;line-height:1.55;background:#fafaf7}
+a{color:inherit}header,main,footer{max-width:960px;margin:0 auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center}
+header a{text-decoration:none;font-weight:800}h1{font-size:2.2rem;line-height:1.15;margin:8px 0 12px}h2{font-size:1.35rem;margin:32px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;margin-top:24px}
+.tile{display:block;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 6px 0 var(--sh,#e5e5e5)}
+.tile img{width:100%;display:block}.tile b{display:block;padding:12px 16px}
+.hero{width:100%;border-radius:18px;margin:16px 0}.btn{display:inline-block;background:var(--deep,#333);color:#fff;font-weight:800;
+padding:12px 22px;border-radius:30px;text-decoration:none;margin:8px 0}ul{padding-left:20px}li{margin:6px 0}
+.calc{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 0 var(--sh,#e5e5e5);margin-top:12px}
+.calc label{display:flex;justify-content:space-between;gap:12px;margin:8px 0}.calc input{width:110px;padding:6px;border:1px solid #ccc;border-radius:8px}
+.out{font-size:1.25rem;font-weight:800;margin-top:12px;color:var(--deep,#333)}.small{color:#666;font-size:.9rem}footer{color:#777;font-size:.9rem}</style></head><body style="--deep:#B83A6B;--sh:#F2B3C9">
+<header><a href="/">Hobby Ledger Sheets</a><a href="https://www.etsy.com/shop/HobbyLedgerSheets">Etsy shop</a></header><main><h1>Candle Pricing Calculator</h1><p>Price every candle properly. List what goes into it (wax, fragrance, wick, jar, lid, label) and you get the true cost and a price that still leaves you your full markup after selling fees.</p><h2>Quick price check (free)</h2><p>Type your own numbers. It works out a price that pays for materials, your time, packaging and selling fees.</p><div class="calc" id="calc">
+<label>Materials per item (£)<input id="m" type="number" step="0.01" value="3.2"></label>
+<label>Your time per item (minutes)<input id="t" type="number" value="20"></label>
+<label>What your time is worth (£ per hour)<input id="r" type="number" step="0.5" value="12"></label>
+<label>Packaging per order (£)<input id="p" type="number" step="0.01" value="0.60"></label>
+<label>Markup on top of costs (%)<input id="k" type="number" value="20"></label>
+<label>Selling fees (% of price)<input id="f" type="number" step="0.1" value="10.5"></label>
+<div class="out" id="o"></div><p class="small" id="d"></p></div>
+<script>
+const v=i=>parseFloat(document.getElementById(i).value)||0;
+function go(){const cost=v('m')+v('t')/60*v('r')+v('p'),price=cost*(1+v('k')/100)/(1-v('f')/100);
+document.getElementById('o').textContent='Charge at least £'+price.toFixed(2);
+document.getElementById('d').textContent='Costs £'+cost.toFixed(2)+' including your time. Fees £'+(price*v('f')/100).toFixed(2)+'. Profit on top of your wage £'+(price-cost-price*v('f')/100).toFixed(2)+'.';}
+document.querySelectorAll('#calc input').forEach(e=>e.oninput=go);go();
+</script><h2>The full spreadsheet does the rest</h2><p>The quick check above handles one item. The spreadsheet keeps every product, material and order, so prices update when your costs change.</p><img class="hero" src="hero.png" alt="Candle Pricing Calculator spreadsheet preview"><h2>What's inside</h2><ul><li>Price a Product: pick a candle and quantity. You see each material and its cost, a waste allowance and your time, then a suggested price, the selling fees, packaging, your profit and what you earn per hour. Got a price in mind? Type it in to see the profit and margin.</li><li>Products: each candle is a recipe of up to 8 materials. Cost, suggested price, profit and margin appear for every product side by side.</li><li>Materials: cost per gram, ml or item from what you paid and the pack size, and stock that goes down with every sale. Low stock turns red.</li><li>Wax Calculator: container size and fragrance load in, grams of wax and fragrance out, per candle and per batch.</li><li>Dashboard: orders, revenue, costs, fees, profit, margin, hands-on hours, what you earn per hour, your best seller, money still owed, orders to make and materials running low, plus a revenue and profit chart by month.</li><li>Orders: log every sale. Cost, fees, profit and margin fill themselves in, and any order that loses money turns red.</li><li>Settings: what your time is worth, a waste allowance, default markup, selling fees and packaging cost.</li></ul><p><a class="btn" href="https://www.etsy.com/listing/4642084262">Get it on Etsy</a></p></main>
+<footer>Spreadsheets for makers, breeders and growers. Excel and Google Sheets. © 2026 Hobby Ledger Sheets</footer></body></html>
